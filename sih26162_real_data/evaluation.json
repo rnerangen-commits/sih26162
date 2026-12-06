@@ -1,0 +1,108 @@
+{
+  "total_hotspot_rows": 296,
+  "labeled_hotspots": 73,
+  "sites_per_class": {
+    "industrial_fire": 4,
+    "persistent_thermal_source": 8,
+    "unknown_thermal_anomaly": 3
+  },
+  "features": [
+    "frp",
+    "bright_ti4",
+    "is_night",
+    "detected_days_30d",
+    "previous_overpasses_90d",
+    "frp_above_site_median"
+  ],
+  "excluded_features": [
+    "industrial_distance_m"
+  ],
+  "class_order": [
+    "industrial_fire",
+    "persistent_thermal_source",
+    "unknown_thermal_anomaly"
+  ],
+  "held_out_metrics": {
+    "industrial_fire": {
+      "precision": 0.5,
+      "recall": 0.6,
+      "f1-score": 0.5454545454545454,
+      "support": 5.0
+    },
+    "persistent_thermal_source": {
+      "precision": 0.8909090909090909,
+      "recall": 0.875,
+      "f1-score": 0.8828828828828829,
+      "support": 56.0
+    },
+    "unknown_thermal_anomaly": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1-score": 0.5,
+      "support": 12.0
+    },
+    "accuracy": 0.7945205479452054,
+    "macro avg": {
+      "precision": 0.6303030303030303,
+      "recall": 0.6583333333333333,
+      "f1-score": 0.6427791427791427,
+      "support": 73.0
+    },
+    "weighted avg": {
+      "precision": 0.7998754669987547,
+      "recall": 0.7945205479452054,
+      "f1-score": 0.79683170094129,
+      "support": 73.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      3,
+      1,
+      1
+    ],
+    [
+      2,
+      49,
+      5
+    ],
+    [
+      1,
+      5,
+      6
+    ]
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "held_out_sites": [
+        "baghjan_5",
+        "bandhavgarh_forest",
+        "chemtool_rockton",
+        "flare_s_10551",
+        "flare_s_11632"
+      ]
+    },
+    {
+      "fold": 2,
+      "held_out_sites": [
+        "dzukou_forest",
+        "flare_s_11536",
+        "flare_s_11590",
+        "flare_s_4383",
+        "moss_landing_vistra"
+      ]
+    },
+    {
+      "fold": 3,
+      "held_out_sites": [
+        "balongan_refinery",
+        "flare_s_10527",
+        "flare_s_11587",
+        "flare_s_11654",
+        "similipal_forest"
+      ]
+    }
+  ],
+  "sklearn_version": "1.8.0"
+}
