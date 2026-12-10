@@ -1,12 +1,12 @@
 site_id,country,acq_date,acq_time,label,predicted,fold
-baghjan_5,India,2020-06-11,2025,industrial_fire,unknown_thermal_anomaly,1.0
+baghjan_5,India,2020-06-11,2025,industrial_fire,industrial_fire,1.0
 baghjan_5,India,2020-06-14,0703,industrial_fire,industrial_fire,1.0
-balongan_refinery,Indonesia,2021-03-31,0616,industrial_fire,industrial_fire,3.0
+balongan_refinery,Indonesia,2021-03-31,0616,industrial_fire,unknown_thermal_anomaly,3.0
 bandhavgarh_forest,India,2021-03-29,0703,unknown_thermal_anomaly,industrial_fire,1.0
 bandhavgarh_forest,India,2021-03-29,0843,unknown_thermal_anomaly,unknown_thermal_anomaly,1.0
 bandhavgarh_forest,India,2021-03-30,0824,unknown_thermal_anomaly,unknown_thermal_anomaly,1.0
 chemtool_rockton,United States,2021-06-14,1955,industrial_fire,industrial_fire,1.0
-dzukou_forest,India,2021-01-02,0715,unknown_thermal_anomaly,persistent_thermal_source,2.0
+dzukou_forest,India,2021-01-02,0715,unknown_thermal_anomaly,unknown_thermal_anomaly,2.0
 dzukou_forest,India,2021-01-02,1942,unknown_thermal_anomaly,unknown_thermal_anomaly,2.0
 dzukou_forest,India,2021-01-03,0656,unknown_thermal_anomaly,unknown_thermal_anomaly,2.0
 dzukou_forest,India,2021-01-03,1923,unknown_thermal_anomaly,persistent_thermal_source,2.0
@@ -24,7 +24,7 @@ flare_s_10551,India,2020-10-09,2119,persistent_thermal_source,industrial_fire,1.
 flare_s_10551,India,2020-10-10,2100,persistent_thermal_source,unknown_thermal_anomaly,1.0
 flare_s_10551,India,2020-10-12,0753,persistent_thermal_source,industrial_fire,1.0
 flare_s_11536,India,2020-09-02,1930,persistent_thermal_source,persistent_thermal_source,2.0
-flare_s_11536,India,2020-09-07,1936,persistent_thermal_source,persistent_thermal_source,2.0
+flare_s_11536,India,2020-09-07,1936,persistent_thermal_source,unknown_thermal_anomaly,2.0
 flare_s_11536,India,2020-10-10,1917,persistent_thermal_source,persistent_thermal_source,2.0
 flare_s_11536,India,2020-10-14,1942,persistent_thermal_source,persistent_thermal_source,2.0
 flare_s_11536,India,2020-10-17,1846,persistent_thermal_source,persistent_thermal_source,2.0
@@ -47,15 +47,15 @@ flare_s_11590,India,2020-10-15,1923,persistent_thermal_source,persistent_thermal
 flare_s_11590,India,2020-10-28,2019,persistent_thermal_source,persistent_thermal_source,2.0
 flare_s_11632,India,2020-07-22,1916,persistent_thermal_source,persistent_thermal_source,1.0
 flare_s_11632,India,2020-09-18,1929,persistent_thermal_source,persistent_thermal_source,1.0
-flare_s_11632,India,2020-10-01,0620,persistent_thermal_source,unknown_thermal_anomaly,1.0
+flare_s_11632,India,2020-10-01,0620,persistent_thermal_source,industrial_fire,1.0
 flare_s_11632,India,2020-10-12,0614,persistent_thermal_source,unknown_thermal_anomaly,1.0
 flare_s_11632,India,2020-10-14,1942,persistent_thermal_source,persistent_thermal_source,1.0
 flare_s_11632,India,2020-10-20,1929,persistent_thermal_source,persistent_thermal_source,1.0
 flare_s_11632,India,2020-10-28,2019,persistent_thermal_source,persistent_thermal_source,1.0
 flare_s_11632,India,2020-10-30,1942,persistent_thermal_source,persistent_thermal_source,1.0
-flare_s_11654,India,2020-09-02,1929,persistent_thermal_source,persistent_thermal_source,3.0
+flare_s_11654,India,2020-09-02,1929,persistent_thermal_source,unknown_thermal_anomaly,3.0
 flare_s_11654,India,2020-10-08,1955,persistent_thermal_source,persistent_thermal_source,3.0
-flare_s_11654,India,2020-10-09,1936,persistent_thermal_source,persistent_thermal_source,3.0
+flare_s_11654,India,2020-10-09,1936,persistent_thermal_source,unknown_thermal_anomaly,3.0
 flare_s_11654,India,2020-10-13,2001,persistent_thermal_source,persistent_thermal_source,3.0
 flare_s_11654,India,2020-10-28,0613,persistent_thermal_source,unknown_thermal_anomaly,3.0
 flare_s_11654,India,2020-10-29,0735,persistent_thermal_source,unknown_thermal_anomaly,3.0

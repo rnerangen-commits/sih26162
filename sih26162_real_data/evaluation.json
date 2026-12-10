@@ -24,34 +24,34 @@
   ],
   "held_out_metrics": {
     "industrial_fire": {
-      "precision": 0.5,
+      "precision": 0.42857142857142855,
       "recall": 0.6,
-      "f1-score": 0.5454545454545454,
+      "f1-score": 0.5,
       "support": 5.0
     },
     "persistent_thermal_source": {
-      "precision": 0.8909090909090909,
-      "recall": 0.875,
-      "f1-score": 0.8828828828828829,
+      "precision": 0.9019607843137255,
+      "recall": 0.8214285714285714,
+      "f1-score": 0.8598130841121495,
       "support": 56.0
     },
     "unknown_thermal_anomaly": {
-      "precision": 0.5,
-      "recall": 0.5,
-      "f1-score": 0.5,
+      "precision": 0.4666666666666667,
+      "recall": 0.5833333333333334,
+      "f1-score": 0.5185185185185185,
       "support": 12.0
     },
-    "accuracy": 0.7945205479452054,
+    "accuracy": 0.7671232876712328,
     "macro avg": {
-      "precision": 0.6303030303030303,
-      "recall": 0.6583333333333333,
-      "f1-score": 0.6427791427791427,
+      "precision": 0.5990662931839402,
+      "recall": 0.6682539682539682,
+      "f1-score": 0.6261105342102228,
       "support": 73.0
     },
     "weighted avg": {
-      "precision": 0.7998754669987547,
-      "recall": 0.7945205479452054,
-      "f1-score": 0.79683170094129,
+      "precision": 0.7979816584167914,
+      "recall": 0.7671232876712328,
+      "f1-score": 0.7790651360616794,
       "support": 73.0
     }
   },
@@ -62,14 +62,14 @@
       1
     ],
     [
-      2,
-      49,
-      5
+      3,
+      46,
+      7
     ],
     [
       1,
-      5,
-      6
+      4,
+      7
     ]
   ],
   "folds": [
@@ -104,5 +104,5 @@
       ]
     }
   ],
-  "sklearn_version": "1.8.0"
+  "sklearn_version": "1.9.1"
 }
