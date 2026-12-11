@@ -18,6 +18,7 @@ url = (
 
 response = requests.get(url, timeout=60)
 print(response.status_code)
+print("NASA says:", response.text.replace(MAP_KEY, "[REDACTED]").strip()[:300])
 if response.status_code == 200:
     df = pd.read_csv(StringIO(response.text))
     print(df.shape)
@@ -26,6 +27,7 @@ if response.status_code == 200:
     if {"latitude", "longitude"}.issubset(df.columns):
         print(df.head())
         print("Total hotspots:", len(df))
+        df.to_csv("live_hotspots.csv", index=False)
     else:
         print("NASA did not return valid hotspot data.")
 else:
