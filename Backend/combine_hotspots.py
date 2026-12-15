@@ -1,42 +1,48 @@
-import argparse
-
 import pandas as pd
+from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
 
-def read_hotspots(path, *, is_live):
-    df = pd.read_csv(path, dtype={"acq_time": "string"})
+# Read both datasets
+historical = pd.read_csv(
+    BASE_DIR / "historical_hotspots.csv",
+    dtype={"acq_time": str}
+)
 
-    # Keep acquisition times in HHMM format, including leading zeros.
-    df["acq_time"] = df["acq_time"].str.strip().str.zfill(4)
-    df["satellite"] = df["satellite"].str.strip().str.upper()
-    df["is_live"] = is_live
-    return df
+live = pd.read_csv(
+    BASE_DIR / "live_hotspots.csv",
+    dtype={"acq_time": str}
+)
 
+# Combine both datasets
+historical["is_live"] = False
+live["is_live"] = True
+combined = pd.concat([historical, live], ignore_index=True)
 
-def main():
-    parser = argparse.ArgumentParser(description="Combine historical and live FIRMS data")
-    parser.add_argument("history_csv", help="Path to the 90-day history CSV")
-    parser.add_argument("live_csv", help="Path to the live hotspots CSV")
-    args = parser.parse_args()
+# Add missing columns
+if "industrial_distance_m" not in combined.columns:
+    combined["industrial_distance_m"] = float("nan")
 
-    history = read_hotspots(args.history_csv, is_live=False)
-    live = read_hotspots(args.live_csv, is_live=True)
+if "label" not in combined.columns:
+    combined["label"] = ""
 
-    combined = pd.concat([history, live], ignore_index=True)
+# Generate geographical site IDs
+if "site_id" not in combined.columns:
+    combined["site_id"] = ""
 
-    # Live rows come last, so a detection in both files keeps is_live=True.
-    combined = combined.drop_duplicates(
-        subset=["satellite", "acq_date", "acq_time", "latitude", "longitude"],
-        keep="last",
-    ).sort_values(["acq_date", "acq_time"])
+missing = combined["site_id"].fillna("").str.strip().eq("")
 
-    combined.to_csv("combined_hotspots.csv", index=False)
+combined.loc[missing, "site_id"] = combined.loc[missing].apply(
+    lambda row: f"grid_{row['latitude']:.2f}_{row['longitude']:.2f}",
+    axis=1
+)
 
-    print(f"History input: {len(history):,} rows")
-    print(f"Live input: {len(live):,} rows")
-    print(f"Saved: {len(combined):,} unique rows to combined_hotspots.csv")
-    print(f"Live rows to predict: {combined['is_live'].sum():,}")
+# Save the updated dataset
+combined.to_csv(
+    BASE_DIR / "combined_hotspots.csv",
+    index=False
+)
 
-
-if __name__ == "__main__":
-    main()
+print("Total hotspots:", len(combined))
+print("Columns:", combined.columns.tolist())
+print("Combined CSV saved successfully.")
